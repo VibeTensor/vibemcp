@@ -162,7 +162,7 @@ sequenceDiagram
 - Contact name resolution via Google People API and Microsoft Graph
 - Calendar free/busy lookup
 - Recurring event support (RRULE patterns)
-- 149 tests across 8 suites
+- 181 tests across 12 suites
 
 ### v0.3 (Expand)
 
