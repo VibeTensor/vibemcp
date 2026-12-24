@@ -388,7 +388,7 @@ npm install          # Install dependencies
 npx tsc --noEmit     # Type check
 npm run build        # Build
 npm run dev          # Dev mode (auto-reload)
-npm test             # Run tests (149 tests)
+npm test             # Run tests (181 tests)
 npm run lint         # ESLint check
 npm run format       # Prettier format
 node dist/index.js   # Run directly
@@ -423,7 +423,7 @@ docker run --env-file .env vibemcp
 - [x] Gmail label management (create, update, delete, apply to messages)
 - [x] Email batch operations (archive, mark read/unread, trash for Gmail; mark read/unread, archive, move for Outlook)
 - [x] Outlook categories and follow-up flags
-- [x] Test suite (149 tests across 8 suites)
+- [x] Test suite (181 tests across 12 suites)
 - [x] ESLint + Prettier configuration
 - [x] Docker support
 
