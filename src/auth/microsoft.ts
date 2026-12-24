@@ -208,8 +208,7 @@ export async function initiateDeviceFlow(email: string): Promise<{
 export async function completeDeviceFlow(email: string): Promise<string | null> {
   const key = `_ms_flow_${email}`;
   const tokenPromise = (globalThis as Record<string, unknown>)[key] as
-    | Promise<msal.AuthenticationResult | null>
-    | undefined;
+    Promise<msal.AuthenticationResult | null> | undefined;
 
   if (!tokenPromise) {
     log('error', `No pending device flow for ${email}`);
