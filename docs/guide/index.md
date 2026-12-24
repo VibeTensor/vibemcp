@@ -13,7 +13,7 @@ Most email and calendar MCP servers return verbose JSON:
 ]
 ```
 
-**~85 tokens** for 2 messages. Repeated keys eat tokens on every row.
+**About 94 tokens** for 2 messages as shown, or 72 without the spacing (OpenAI `o200k_base` tokenizer). Repeated keys eat tokens on every row.
 
 ## The Solution
 
@@ -25,7 +25,7 @@ abc123	Meeting Tomorrow	john@example.com	2025-12-18	Let's meet at 3pm...
 def456	Q4 Report	jane@example.com	2025-12-17	Please review the...
 ```
 
-**~38 tokens** for the same data. No repeated keys, no brackets, no quotes.
+**About 59 tokens** for the same data. No repeated keys, no brackets, no quotes.
 
 ## How It Fits Together
 
