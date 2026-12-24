@@ -32,7 +32,7 @@ Most email and calendar MCP servers return verbose JSON that wastes tokens:
 ]
 ```
 
-**~85 tokens** for 2 messages. Repeated keys (`"id"`, `"subject"`, `"from"`, `"date"`) eat tokens on every row.
+**About 94 tokens** for 2 messages as shown, or 72 without the spacing (OpenAI `o200k_base` tokenizer). Repeated keys (`"id"`, `"subject"`, `"from"`, `"date"`) eat tokens on every row.
 
 ## The Solution
 
@@ -44,7 +44,7 @@ abc123	Meeting Tomorrow	john@example.com	2025-12-18	Let's meet at 3pm...
 def456	Q4 Report	jane@example.com	2025-12-17	Please review the...
 ```
 
-**~38 tokens** for the same data. No repeated keys, no brackets, no quotes.
+**About 59 tokens** for the same data. No repeated keys, no brackets, no quotes.
 
 Every tool supports both `toon` and `json` output via the `format` parameter.
 
@@ -64,13 +64,21 @@ Measured on live Gmail and Outlook accounts, February 2026:
 Calendar events show 70% savings because the raw Google Calendar API response has deeply nested objects (`start.dateTime`, `attendees[].email`, `organizer.email`) that VibeMCP's service layer flattens to primitive values before TOON encoding.
 
 <details>
-<summary><strong>Cost impact at Claude Opus pricing ($15/M input tokens)</strong></summary>
+<summary><strong>Cost impact estimate</strong></summary>
+
+The three calls above saved 1,999 tokens in total, about 666 per call. At $4 per million input tokens ([Claude Opus 5.6](https://platform.claude.com/docs/en/about-claude/pricing), December 2026):
 
 | Usage          | Annual Token Savings | Annual Cost Savings |
 |:---------------|---------------------:|:-------------------:|
-| 10 calls/day   |          7.3M tokens |          **$109**   |
-| 50 calls/day   |         36.5M tokens |          **$547**   |
-| 200 calls/day  |          146M tokens |        **$2,190**   |
+| 10 calls/day   |          2.4M tokens |          **$10**    |
+| 50 calls/day   |         12.2M tokens |          **$49**    |
+| 200 calls/day  |         48.6M tokens |          **$195**   |
+
+Limits of this estimate:
+
+- It compares TOON with JSON output for one Gmail, one Outlook and one Google Calendar list call. Other tools and mailboxes differ, and detail tools return JSON by default.
+- It counts each result once, as uncached input. Results that stay in the conversation are read again on later requests.
+- It leaves out the 51 tool definitions, which are the same in both formats. They add about 9,800 tokens (34,600 characters, counted with OpenAI tokenizers) to every request that loads all tools, usually at the cached price after the first one. That is more than about 15 calls save, so load only the tools you need if your client allows it.
 
 </details>
 
