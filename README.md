@@ -32,7 +32,7 @@ Most email and calendar MCP servers return verbose JSON that wastes tokens:
 ]
 ```
 
-**About 94 tokens** for 2 messages as shown, or 72 without the spacing (OpenAI `o200k_base` tokenizer). Repeated keys (`"id"`, `"subject"`, `"from"`, `"date"`) eat tokens on every row.
+**About 93 tokens** for 2 messages as shown, or 72 without the spacing (OpenAI `o200k_base` tokenizer). Repeated keys (`"id"`, `"subject"`, `"from"`, `"date"`) eat tokens on every row.
 
 ## The Solution
 
@@ -78,7 +78,7 @@ Limits of this estimate:
 
 - It compares TOON with JSON output for one Gmail, one Outlook and one Google Calendar list call. Other tools and mailboxes differ, and detail tools return JSON by default.
 - It counts each result once, as uncached input. Results that stay in the conversation are read again on later requests.
-- It leaves out the 51 tool definitions, which are the same in both formats. They add about 9,800 tokens (34,600 characters, counted with OpenAI tokenizers) to every request that loads all tools, usually at the cached price after the first one. That is more than about 15 calls save, so load only the tools you need if your client allows it.
+- It leaves out the 51 tool definitions, which are the same in both formats. They add about 10,300 tokens (36,600 characters of compact JSON from `tools/list`, counted with OpenAI tokenizers) to every request that loads all tools, usually at the cached price after the first one. That is more than about 15 calls save, so load only the tools you need if your client allows it.
 
 </details>
 
